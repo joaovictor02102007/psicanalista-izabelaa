@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dra. [Seu Nome] - Psicanalista</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header id="home">
+        <nav>
+            <div class="logo">Dra. [Seu Nome]</div> 
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre Mim</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><a href="#certificados">Certificados</a></li> 
+            </ul>
+        </nav>
+        
+        <div class="hero" id="mainHero">
+            <button class="close-hero-btn" aria-label="Fechar mensagem de boas-vindas">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="hero-content">
+                <h1>Bem-vindo ao Espaço de Psicanálise</h1>
+                <p>Cuidado e acolhimento para sua saúde mental e bem-estar emocional.</p>
+                <button class="call-to-action">Agende sua Consulta</button>
+            </div>
+            <div class="hero-image">
+                <img src="images/sua-foto.jpg" alt="Foto de perfil da Dra. [Seu Nome], psicanalista">
+         
+            </div>
+        </div>
+
+    </header>
+
+    <main>
+        <section id="sobre" class="section-padding">
+            <h2>Sobre Mim</h2>
+            <p class="about-intro">Olá, sou **[Seu Nome Completo]**, psicanalista com registro [seu registro profissional, se houver, ex: CRP 00/00000]. Minha jornada na psicanálise é guiada pelo desejo de oferecer um espaço de escuta atenta e reflexão profunda, auxiliando indivíduos a explorarem suas questões internas, significarem suas experiências e encontrarem novas formas de lidar com seus desafios.</p>
+            
+            <div class="about-more-content hidden-content">
+                <p>Acredito que o autoconhecimento é uma poderosa ferramenta de transformação. No consultório, presencial ou online, construímos um vínculo de confiança, onde você poderá expressar seus pensamentos e sentimentos livremente, sem julgamentos. Meu compromisso é com o seu processo de individuação e a busca por uma vida mais plena e consciente.</p>
+                <p>Minha abordagem é pautada na ética, no respeito à individualidade e na confidencialidade. Ofereço um suporte empático para que cada pessoa encontre seu próprio caminho de superação e crescimento, promovendo um espaço seguro para a exploração de suas questões mais íntimas.</p>
+            </div>
+            
+            <button class="toggle-about-btn">Ver Mais <i class="fas fa-chevron-down"></i></button>
+        </section>
+
+        <section id="servicos" class="section-padding">
+            <h2>Serviços</h2>
+            <div class="service-cards">
+                <div class="card">
+                    <h3>Atendimento Psicanalítico Individual</h3>
+                    <p>Sessões dedicadas a adultos que buscam compreensão e suporte para questões como ansiedade, depressão, luto, conflitos interpessoais e autoconhecimento.</p>
+                </div>
+                <div class="card">
+                    <h3>Orientação para Pais e Famílias</h3>
+                    <p>Espaço para pais e cuidadores explorarem desafios da parentalidade, compreendendo dinâmicas familiares e fortalecendo vínculos.</p>
+                </div>
+                <div class="card">
+                    <h3>Atendimento Online</h3>
+                    <p>Comodidade e flexibilidade para dar continuidade ao seu processo terapêutico de qualquer lugar, mantendo a qualidade e confidencialidade.</p>
+            </div>
+        </section>
+
+        <section id="contato" class="section-padding">
+            <h2>Entre em Contato</h2>
+            <p class="contact-intro-text">Para agendar sua primeira sessão ou tirar dúvidas, ficarei feliz em ajudar. Você pode preencher o formulário abaixo ou entrar em contato pelos canais diretos para uma resposta mais rápida.</p>
+            
+            <div class="contact-container">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo:</label>
+                        <input type="text" id="nome" name="nome" placeholder="Seu Nome Completo" required aria-required="true">
+                        <span class="error-message" aria-live="polite"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email" placeholder="Seu Melhor E-mail" required aria-required="true">
+                        <span class="error-message" aria-live="polite"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefone">Telefone (Opcional):</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(XX) XXXXX-XXXX">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mensagem">Sua Mensagem:</label>
+                        <textarea id="mensagem" name="mensagem" placeholder="Descreva brevemente o motivo do seu contato..." rows="6" required aria-required="true"></textarea>
+                        <span class="error-message" aria-live="polite"></span>
+                    </div>
+                    
+                    <button type="submit" class="send-message-btn">Enviar Mensagem <i class="fas fa-paper-plane"></i></button>
+                    <div id="formMessage" class="form-status-message" role="status" aria-live="polite"></div>
+                </form>
+
+                <div class="contact-details">
+                    <h3>Canais Diretos</h3>
+                    <p><i class="fab fa-whatsapp"></i> <strong>WhatsApp:</strong> <a href="https://wa.me/5581995769219" target="_blank">(81) 98627-6500</a></p>
+                    <p><i class="fas fa-envelope"></i> <strong>E-mail:</strong> <a href="mailto:contato@[seunome].com.br">contato@[seunome].com.br</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> <strong>Endereço:</strong> [Seu Endereço do Consultório, se houver]</p>
+                    <div class="social-media">
+                        <a href="LINK_INSTAGRAM" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="LINK_LINKEDIN" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certificados" class="section-padding">
+            <h2>Meus Certificados e Formações</h2>
+            <div class="cert-list">
+                <div class="cert-item">
+                    <h3>Certificado de Psicanálise Clínica</h3>
+                    <p>Referente à formação em Psicanálise Clínica.</p>
+                    <a href="certificados/CERTIFICADO INTRODUÇÃO iDM (25).pdf" target="_blank" class="cert-button">Ver Certificado <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="cert-item">
+                    <h3>Registro de Qualificação (Imagem)</h3>
+                    <p>Imagem do seu registro profissional ou qualificação.</p>
+                    <a href="certificados/WhatsApp Image 2025-05-22 at 09.22.58.jpeg" target="_blank" class="cert-button">Ver Imagem <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="cert-item">
+                    <h3>Qualificação Profissional (Imagem)</h3>
+                    <p>Outra imagem relacionada à sua qualificação.</p>
+                    <a href="certificados/WhatsApp Image 2025-05-22 at 09.22.56.jpeg" target="_blank" class="cert-button">Ver Imagem <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="cert-item">
+                    <h3>Certificado "Deixe a Bíblia Falar"</h3>
+                    <p>Certificado do curso "Deixe a Bíblia Falar".</p>
+                    <a href="certificados/Izabela Cristina Souza Lins - Deixe a Bíblia Falar.pdf" target="_blank" class="cert-button">Ver Certificado <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="cert-item">
+                    <h3>Certificado de Formação (115)</h3>
+                    <p>Mais um certificado de formação profissional.</p>
+                    <a href="certificados/izabela-cristina-souza-lins-111.pdf" target="_blank" class="cert-button">Ver Certificado <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="cert-item">
+                    <h3>Certificado de Introdução iDM</h3>
+                    <p>Certificado de introdução ao iDM.</p>
+                    <a href="certificados/izabela-cristina-souza-lins-112.pdf" target="_blank" class="cert-button">Ver Certificado <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="cert-item">
+                    <h3>Certificado (38)</h3>
+                    <p>Certificado de curso ou participação profissional.</p>
+                    <a href="certificados/izabela-cristina-souza-lins-114.pdf" target="_blank" class="cert-button">Ver Certificado <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="cert-item">
+                    <h3>Certificado (70)</h3>
+                    <p>Mais um certificado de curso ou treinamento.</p>
+                    <a href="certificados/izabela-cristina-souza-lins-115.pdf" target="_blank" class="cert-button">Ver Certificado <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                 <div class="cert-item">
+                    <h3>Certificado (72)</h3>
+                    <p>Outro certificado de qualificação.</p>
+                    <a href="certificados/izabela-cristina-souza-lins-38 (1).pdf" target="_blank" class="cert-button">Ver Certificado <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="cert-item">
+                    <h3>Certificado (111)</h3>
+                    <p>Certificado de formação adicional.</p>
+                    <a href="certificados/izabela-cristina-souza-lins-70.pdf" target="_blank" class="cert-button">Ver Certificado <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="cert-item">
+                    <h3>Certificado (112)</h3>
+                    <p>Certificado complementar à sua formação.</p>
+                    <a href="certificados/izabela-cristina-souza-lins-72.pdf" target="_blank" class="cert-button">Ver Certificado <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Dra. [Seu Nome]. Todos os direitos reservados.</p>
+        <p>Desenvolvido com carinho por [Seu Nome ou Nome do Desenvolvedor]</p>
+    </footer>
+
+    <div id="customAlert" class="custom-alert">
+        <div class="custom-alert-content">
+            <span class="close-alert-btn">&times;</span>
+            <p id="customAlertMessage"></p>
+            <p class="custom-alert-contact-info">Em breve entraremos em contato!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

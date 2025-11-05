@@ -1,0 +1,785 @@
+/* Reset básico para remover margens e preenchimentos padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Variáveis CSS para facilitar a manutenção */
+:root {
+    --primary-color: #5aa9e6; /* Azul principal */
+    --secondary-color: #2c3e50; /* Azul escuro/cinza para textos e títulos */
+    --accent-color: #4CAF50; /* Verde para botões de sucesso */
+    --text-color-dark: #4a4a4a;
+    --text-color-light: #6a6a6a;
+    --bg-light: #f8f8f8;
+    --bg-white: #ffffff;
+    --border-light: #e0e0e0;
+    --shadow-light: 0 4px 15px rgba(0,0,0,0.08);
+    --shadow-medium: 0 8px 25px rgba(0,0,0,0.08);
+    --shadow-heavy: 0 10px 30px rgba(0,0,0,0.15);
+
+    --font-montserrat: 'Montserrat', sans-serif;
+    --font-playfair: 'Playfair Display', serif;
+}
+
+body {
+    font-family: var(--font-montserrat);
+    line-height: 1.6;
+    color: var(--text-color-dark);
+    background-color: var(--bg-light);
+    scroll-behavior: smooth;
+}
+
+/* Estilo base para todas as seções, garantindo espaçamento e largura máxima */
+.section-padding {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Header e Navegação --- */
+header {
+    background-color: var(--bg-white);
+    box-shadow: var(--shadow-light);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transform: translateY(0); /* Posição inicial: visível */
+    transition: transform 0.3s ease-in-out; /* Transição para o movimento */
+}
+
+/* Classe para esconder o header */
+header.hidden {
+    transform: translateY(-100%); /* Move o header para cima, escondendo-o */
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    font-family: var(--font-playfair);
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+nav ul {
+    list-style: none;
+    display: flex; /* Mantém os itens um ao lado do outro por padrão no PC */
+}
+
+nav ul li {
+    margin-left: 40px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-color-light);
+    font-weight: 600;
+    transition: color 0.3s ease, transform 0.3s ease;
+    padding: 5px 0;
+    position: relative;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease-in-out;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* --- Seção Hero (Cabeçalho com foto e mensagem de boas-vindas) --- */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 20px;
+    background: linear-gradient(to right, #e0f2f7, #f7fcfd);
+    flex-wrap: wrap;
+    gap: 60px;
+    text-align: center; /* Por padrão, centraliza tudo */
+    position: relative;
+
+    max-height: 1200px; /* Garante que o conteúdo não seja cortado */
+    overflow: hidden;
+    opacity: 1;
+    visibility: visible;
+    transition: max-height 0.7s ease-in-out,
+                opacity 0.7s ease-in-out,
+                padding 0.7s ease-in-out,
+                margin-bottom 0.7s ease-in-out,
+                visibility 0.7s linear; /* Ajustado para que a visibilidade mude junto */
+}
+
+.hero.closed {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    opacity: 0;
+    margin-bottom: 0;
+    visibility: hidden;
+    transition: max-height 0.7s ease-in-out,
+                opacity 0.7s ease-in-out,
+                padding 0.7s ease-in-out,
+                margin-bottom 0.7s ease-in-out,
+                visibility 0s linear 0.7s; /* Visibilidade some depois da transição */
+}
+
+
+/* Estilo do botão 'X' para fechar o hero */
+.close-hero-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.8em;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.2s ease;
+    z-index: 10;
+}
+
+.close-hero-btn:hover {
+    color: #333;
+    transform: scale(1.1);
+}
+
+.hero-content {
+    max-width: 600px;
+    text-align: left; /* Volta o texto para a esquerda para layout flex */
+}
+
+.hero-content h1 {
+    font-family: var(--font-playfair);
+    font-size: 3.8em;
+    margin-bottom: 20px;
+    color: var(--secondary-color);
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 1.3em;
+    margin-bottom: 40px;
+    color: var(--text-color-light);
+}
+
+.hero-image {
+    position: relative; /* FUNDAMENTAL: Torna este o container de posicionamento para o botão */
+}
+
+.hero-image img {
+    max-width: 350px;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: var(--shadow-heavy);
+    border: 5px solid var(--bg-white);
+    object-fit: cover;
+}
+
+.call-to-action {
+    background-color: var(--primary-color);
+    color: var(--bg-white);
+    padding: 18px 35px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    letter-spacing: 0.5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.call-to-action:hover {
+    background-color: #4a9bd9; /* Tom mais escuro do azul */
+    transform: translateY(-3px);
+}
+
+/* --- Estilo para Títulos de Seções (h2) --- */
+h2 {
+    font-family: var(--font-playfair);
+    font-size: 3em;
+    text-align: center;
+    margin-bottom: 50px;
+    color: var(--secondary-color);
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 3px;
+    background-color: var(--primary-color);
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+}
+
+/* --- Seção de Serviços --- */
+.service-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.card {
+    background-color: var(--bg-white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-medium);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 5px solid var(--primary-color);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    color: var(--secondary-color);
+}
+
+.card p {
+    font-size: 1.1em;
+    color: var(--text-color-light);
+}
+
+/* --- Seção de Contato ATUALIZADA --- */
+.contact-intro-text {
+    text-align: center;
+    font-size: 1.15em;
+    color: var(--text-color-light);
+    margin-bottom: 50px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-container {
+    display: flex;
+    gap: 50px; /* Espaçamento entre o formulário e os detalhes */
+    background-color: var(--bg-white);
+    border-radius: 12px;
+    box-shadow: var(--shadow-medium);
+    padding: 40px;
+    flex-wrap: wrap; /* Permite que os itens quebrem linha em telas menores */
+}
+
+.contact-container form {
+    flex: 2; /* Formulário ocupa mais espaço */
+    min-width: 300px; /* Garante um tamanho mínimo */
+    padding: 0; /* Remover padding padrão do form se a container já tiver */
+    box-shadow: none; /* Remover shadow do form se a container já tiver */
+}
+
+.contact-details {
+    flex: 1; /* Detalhes de contato ocupam menos espaço */
+    min-width: 250px; /* Garante um tamanho mínimo */
+    padding-left: 30px; /* Espaço para separar do formulário */
+    border-left: 1px solid var(--border-light); /* Linha divisória */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centraliza verticalmente o conteúdo */
+}
+
+.contact-details h3 {
+    font-family: var(--font-playfair);
+    font-size: 1.8em;
+    color: var(--secondary-color);
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.contact-details p {
+    font-size: 1.1em;
+    color: var(--text-color-dark);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espaço entre o ícone e o texto */
+}
+
+.contact-details p i {
+    color: var(--primary-color); /* Cor do ícone */
+    font-size: 1.2em;
+}
+
+.contact-details p a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-details p a:hover {
+    color: #4a9bd9; /* Tom mais escuro do azul */
+    text-decoration: underline;
+}
+
+/* Estilos para os grupos de formulário */
+.form-group {
+    margin-bottom: 20px;
+    position: relative; /* Para posicionar a mensagem de erro */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--secondary-color);
+    font-size: 1.05em;
+}
+
+.contact-container form input[type="text"],
+.contact-container form input[type="email"],
+.contact-container form input[type="tel"],
+.contact-container form textarea {
+    width: 100%; /* Ocupa 100% da largura do pai */
+    padding: 15px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    font-size: 1em;
+    color: var(--text-color-dark);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-container form input:focus,
+.contact-container form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(90, 169, 230, 0.2);
+}
+
+.contact-container form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Estilo para o botão de envio */
+.send-message-btn {
+    background-color: var(--accent-color); /* Verde */
+    color: var(--bg-white);
+    padding: 15px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    letter-spacing: 0.5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    display: flex; /* Para centralizar o ícone e o texto */
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content; /* Se ajusta ao conteúdo */
+    margin-top: 20px;
+}
+
+.send-message-btn:hover {
+    background-color: #45a049; /* Tom mais escuro do verde */
+    transform: translateY(-3px);
+}
+
+/* Mensagens de erro e status do formulário */
+.error-message {
+    color: #e74c3c; /* Vermelho */
+    font-size: 0.9em;
+    margin-top: 5px;
+    display: block; /* Garante que ocupe sua própria linha */
+    height: 1.2em; /* Espaço para a mensagem de erro */
+}
+
+/* Feedback visual para campos inválidos */
+.form-group.invalid input,
+.form-group.invalid textarea {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+}
+
+/* Esconder a mensagem de status do formulário antiga, pois usaremos o alerta personalizado */
+.form-status-message {
+    display: none;
+}
+
+/* Redes sociais */
+.social-media {
+    margin-top: 25px;
+    display: flex;
+    gap: 20px;
+    justify-content: flex-start; /* Alinha à esquerda */
+}
+
+.social-media a {
+    font-size: 1.8em;
+    color: var(--primary-color); /* Cor dos ícones sociais */
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.social-media a:hover {
+    color: var(--secondary-color); /* Cor ao passar o mouse */
+    transform: translateY(-3px);
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--secondary-color);
+    color: #e0e0e0;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 80px;
+    font-size: 0.95em;
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+
+footer p:last-child {
+    margin-bottom: 0;
+}
+
+/* --- ESTILOS PARA A SEÇÃO "SOBRE MIM" EXPANSÍVEL/COLAPSÍVEL --- */
+.hidden-content {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.5s ease-out, opacity 0.5s ease-out, margin-top 0.5s ease-out, padding-top 0.5s ease-out;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+.visible-content {
+    max-height: 1000px; /* Um valor alto o suficiente para a maioria dos conteúdos */
+    opacity: 1;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-light);
+}
+
+.toggle-about-btn {
+    display: block;
+    margin: 30px auto 0 auto;
+    background-color: var(--primary-color);
+    color: var(--bg-white);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.toggle-about-btn:hover {
+    background-color: #4a9bd9;
+    transform: translateY(-2px);
+}
+
+.toggle-about-btn i {
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+}
+
+.toggle-about-btn.active i {
+    transform: rotate(180deg);
+}
+
+/* --- Estilos para a seção de Certificados --- */
+.cert-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.cert-item {
+    background-color: var(--bg-white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    text-align: center;
+    border-left: 5px solid #a8dadc; /* Uma cor diferente para destacar */
+}
+
+.cert-item h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+}
+
+.cert-item p {
+    font-size: 1em;
+    color: var(--text-color-light);
+    margin-bottom: 20px;
+}
+
+.cert-button {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--bg-white);
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.cert-button:hover {
+    background-color: #4a9bd9;
+    transform: translateY(-2px);
+}
+
+.cert-button i {
+    margin-left: 8px;
+}
+
+/* --- NOVO: Estilos para o Alerta Personalizado --- */
+.custom-alert {
+    position: fixed; /* Fixa na tela, independente do scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Fundo escuro transparente */
+    display: flex; /* Para centralizar o conteúdo */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    z-index: 2000; /* Garante que fique acima de tudo */
+    visibility: hidden; /* Escondido por padrão */
+    opacity: 0; /* Inicia transparente */
+    transition: opacity 0.3s ease, visibility 0.3s ease; /* Transição suave */
+}
+
+.custom-alert.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+.custom-alert-content {
+    background-color: var(--bg-white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 450px; /* Largura máxima do alerta */
+    width: 90%; /* Responsividade */
+    position: relative; /* Para posicionar o botão de fechar */
+    animation: fadeInScale 0.3s ease-out; /* Animação ao aparecer */
+}
+
+.custom-alert-content .close-alert-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.8em;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.custom-alert-content .close-alert-btn:hover {
+    color: #666;
+}
+
+.custom-alert-content p {
+    font-size: 1.2em;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.custom-alert-content p#customAlertMessage {
+    font-weight: bold;
+    color: var(--accent-color); /* Verde para sucesso */
+    font-size: 1.4em;
+    margin-bottom: 15px;
+}
+
+.custom-alert-content p.custom-alert-contact-info {
+    font-size: 1.1em;
+    color: #555;
+}
+
+/* Animação para o alerta */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* --- Responsividade Geral --- */
+
+/* Telas até 992px (desktops menores, laptops) */
+@media (max-width: 992px) {
+    .hero {
+        padding: 80px 20px;
+        max-height: 900px; /* Ajuste se o conteúdo for maior em telas menores */
+    }
+    .hero-content h1 { font-size: 3em; }
+    .hero-content p { font-size: 1.1em; }
+    .hero-image img { max-width: 280px; }
+    .close-hero-btn { top: 15px; right: 15px; }
+    h2 { font-size: 2.5em; }
+    .card { padding: 30px; }
+}
+
+/* Telas até 768px (tablets em modo retrato, smartphones grandes) */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column; /* Deixa o logo em cima e a navegação embaixo */
+        align-items: center; /* Centraliza o logo e a navegação */
+        text-align: center; /* Centraliza o texto */
+    }
+    nav .logo {
+        margin-bottom: 15px;
+    }
+
+    nav ul {
+        flex-direction: row; /* Volta a ser uma linha para os itens do menu */
+        flex-wrap: wrap; /* Permite que os itens quebrem linha se não couberem */
+        justify-content: center; /* Centraliza os itens da navegação */
+        width: 100%;
+    }
+
+    nav ul li {
+        margin: 5px 15px; /* Ajusta a margem para espaçar os itens horizontalmente */
+        width: auto; /* Permite que o item tenha a largura do seu conteúdo */
+    }
+
+    nav ul li a {
+        padding: 8px 0; /* Ajusta o padding */
+    }
+
+    nav ul li a::after {
+        display: none; /* Remove o sublinhado animado no mobile se preferir */
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 20px;
+        gap: 30px;
+        max-height: 900px; /* Mantido o mesmo, ajuste se necessário */
+    }
+    .hero-content {
+        text-align: center;
+    }
+    .hero-content h1 { font-size: 2.5em; }
+    .hero-content p { font-size: 1em; }
+    .hero-image img { max-width: 250px; }
+    .call-to-action {
+        padding: 15px 30px;
+        font-size: 1.1em;
+    }
+    /* Estilo para o botão de ícone 'add-photo-icon-btn' - estava faltando a definição */
+    .add-photo-icon-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.3em;
+        bottom: 10px;
+        right: 10px;
+        /* Adicione outros estilos se este botão existir no HTML */
+    }
+    .hero-image {
+        margin-top: 30px; /* Adiciona um espaço superior se em coluna */
+    }
+
+    .section-padding { padding: 60px 20px; }
+    h2 { font-size: 2em; margin-bottom: 30px; }
+    .service-cards { grid-template-columns: 1fr; } /* Um item por linha */
+    .card { padding: 25px; }
+
+    /* Responsividade para Contato */
+    .contact-container {
+        flex-direction: column; /* Coloca formulário e detalhes em coluna */
+        gap: 30px;
+        padding: 30px;
+    }
+    .contact-details {
+        border-left: none; /* Remove a borda vertical */
+        border-top: 1px solid var(--border-light); /* Adiciona uma borda superior */
+        padding-left: 0;
+        padding-top: 30px;
+        text-align: center;
+    }
+    .contact-details h3 {
+        text-align: center; /* Centraliza o título */
+    }
+    .contact-details p {
+        justify-content: center; /* Centraliza o texto e ícones */
+    }
+    .social-media {
+        justify-content: center; /* Centraliza ícones sociais */
+    }
+    .send-message-btn {
+        width: 100%; /* Botão de envio ocupa toda a largura */
+    }
+
+    /* Responsividade para a nova seção de Certificados */
+    .cert-item {
+        padding: 25px;
+    }
+}
+
+/* Telas até 480px (smartphones) */
+@media (max-width: 480px) {
+    .logo { font-size: 1.8em; }
+    .hero { padding: 40px 15px; gap: 20px; }
+    .hero-content h1 { font-size: 2em; }
+    .hero-content p { font-size: 0.9em; }
+    .hero-image img { max-width: 200px; }
+    .call-to-action { font-size: 1em; padding: 12px 25px; }
+    h2 { font-size: 1.8em; }
+    .contact-intro-text {
+        font-size: 1em;
+    }
+    .contact-container {
+        padding: 20px;
+    }
+    .contact-details h3 {
+        font-size: 1.6em;
+    }
+    .contact-details p {
+        font-size: 1em;
+    }
+    .send-message-btn {
+        font-size: 1em;
+        padding: 12px 20px;
+    }
+
+    .cert-list {
+        grid-template-columns: 1fr; /* Um item por linha em telas menores */
+    }
+}
